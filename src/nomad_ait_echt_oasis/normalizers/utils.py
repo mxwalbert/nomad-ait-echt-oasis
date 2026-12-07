@@ -46,10 +46,11 @@ def get_quantity_scalar(
         return None
 
 
-def build_scatter_trace(  # noqa: PLR0913
+def build_scatter_trace(
     x: Any,
     y: Any,
     name: str,
+    *,
     yaxis: str | None = None,
     mode: str = 'lines',
     line: dict[str, Any] | None = None,

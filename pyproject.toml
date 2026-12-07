@@ -14,7 +14,7 @@ classifiers = [
 ]
 name = "nomad-ait-echt-oasis"
 description = "A NOMAD plugin containing schemas, parsers, etc. for material processing and analysis methods at the ECHT group of AIT."
-version = "0.5.0"
+version = "0.5.1"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
@@ -91,6 +91,10 @@ select = [
 ignore = [
     "F403", # 'from module import *' used; unable to detect undefined names
     "PLC0415", # `import` should be at the top-level of a file
+    "PLR0912", # too many branches
+    "PLR0913", # too many arguments in function definition
+    "PLR0915", # too many statements
+    "PLR2004", # usage of magic number
 ]
 
 fixable = ["ALL"]

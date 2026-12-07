@@ -9,6 +9,7 @@ from nomad.datamodel.metainfo.basesections import (
     ActivityStep,
     ArchiveSection,
     Measurement,
+    SectionReference,
 )
 from nomad.metainfo import (
     Quantity,
@@ -36,6 +37,21 @@ m_package = SchemaPackage(
 
 
 # --- Measurement Classes ---
+
+
+class MeasurementReference(SectionReference):
+    """
+    A section used for referencing a Measurement.
+    """
+
+    reference = Quantity(
+        type=Measurement,
+        description='A reference to a Measurement entry.',
+        a_eln=ELNAnnotation(
+            component='ReferenceEditQuantity',
+            label='Measurement reference',
+        ),
+    )
 
 
 class MeasurementParameter(ArchiveSection):
@@ -112,10 +128,10 @@ class MappingStep(ActivityStep):
         ),
     )
 
-    measurement = SubSection(
-        section_def=Measurement,
+    measurement_ref = SubSection(
+        section_def=MeasurementReference,
         description="""
-        The measurement performed at this mapping step.
+        Reference to the stand-alone measurement entry.
         """,
     )
 

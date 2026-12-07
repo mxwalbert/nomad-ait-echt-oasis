@@ -216,7 +216,7 @@ def _format_quantity_type(quantity: Quantity) -> str:
         result = qtype.__name__
     else:
         type_name = type(qtype).__name__
-        if type_name.startswith('m_') and len(type_name) > 2:  # noqa: PLR2004
+        if type_name.startswith('m_') and len(type_name) > 2:
             result = type_name[2:]
         else:
             result = type_name

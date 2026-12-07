@@ -18,9 +18,10 @@ def _safe_json_for_script(data: Any) -> str:
 class InteractiveHTMLPrinter(MermaidJSPrinter):
     """Self-contained interactive HTML viewer wrapping a Mermaid class diagram."""
 
-    def __init__(  # noqa: PLR0913
+    def __init__(
         self,
         title: str,
+        *,
         layout: Layout | None = None,
         use_automatic_namespace: bool | None = None,
         show_signatures: bool = True,

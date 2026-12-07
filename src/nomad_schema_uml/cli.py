@@ -172,7 +172,8 @@ if click is not None:
         default=False,
         help='Write text-based diagram output to stdout instead of a file.',
     )
-    def main(  # noqa: PLR0913
+    def main(
+        *,
         targets: tuple[str, ...],
         output: Path | None,
         output_format: str | None,

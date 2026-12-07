@@ -143,10 +143,11 @@ def generate_cv_plotly_figures(
     return figures
 
 
-def create_cv_cycle(  # noqa: PLR0913
+def create_cv_cycle(
     cycle_index: int,
     potential: np.ndarray,
     current: np.ndarray,
+    *,
     time: np.ndarray | None = None,
     current_density: np.ndarray | None = None,
     potential_vs_rhe: np.ndarray | None = None,
@@ -174,7 +175,7 @@ def create_cv_cycle(  # noqa: PLR0913
     return cyc
 
 
-def detect_cv_cycle_boundaries(  # noqa: PLR0912, PLR0915
+def detect_cv_cycle_boundaries(
     v_arr: np.ndarray,
     v_start: float | None = None,
     v_end: float | None = None,
@@ -197,7 +198,7 @@ def detect_cv_cycle_boundaries(  # noqa: PLR0912, PLR0915
     v_min = float(np.min(v_arr))
     v_max = float(np.max(v_arr))
     span = v_max - v_min
-    if span <= 1e-5:  # noqa: PLR2004
+    if span <= 1e-5:
         return [0, n_points]
 
     if v_start is None:
@@ -207,7 +208,7 @@ def detect_cv_cycle_boundaries(  # noqa: PLR0912, PLR0915
 
     # Initial scan direction (+1: anodic / increasing, -1: cathodic / decreasing)
     diffs = np.diff(v_arr)
-    nonzero_diffs = diffs[np.abs(diffs) > 1e-6]  # noqa: PLR2004
+    nonzero_diffs = diffs[np.abs(diffs) > 1e-6]
     initial_dir = 1 if (len(nonzero_diffs) > 0 and nonzero_diffs[0] > 0) else -1
 
     # Extrema recognition thresholds
@@ -443,9 +444,7 @@ def populate_continuous_data_from_cycles(result: 'CVResult') -> None:
                 result.potential_vs_rhe = np.concatenate(all_rhe) * ureg.volt
 
 
-def calculate_cv_scan_rate(  # noqa: PLR2004
-    potential: Any, time: Any
-) -> float | None:
+def calculate_cv_scan_rate(potential: Any, time: Any) -> float | None:
     """
     Calculate the cyclic voltammetry scan rate (in V/s) from potential and time
     by evaluating the total voltage range traversed (accounting for back-and-forth
@@ -483,8 +482,9 @@ def calculate_cv_scan_rate(  # noqa: PLR2004
     return total_voltage / total_time
 
 
-def normalize_cv_result(  # noqa: PLR0913
+def normalize_cv_result(
     result: 'CVResult',
+    *,
     cell: Any = None,
     surface_area_val: float | None = None,
     ref_potential_rhe: float | None = None,

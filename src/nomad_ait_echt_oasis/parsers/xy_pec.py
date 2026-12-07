@@ -23,6 +23,7 @@ from nomad_ait_echt_oasis.schema_packages.electrochemical_measurement import (
     ECSAResult,
     ElectrochemicalMapping,
     ElectrochemicalMappingStep,
+    ElectrochemicalMeasurementReference,
     Electrolyte,
     ReferenceElectrode,
     ThreeElectrodeCell,
@@ -150,7 +151,7 @@ class XYPECParser(MatchingParser):
         except Exception:
             return False
 
-    def _parse_metadata(  # noqa: PLR0912
+    def _parse_metadata(
         self,
         entry: h5py.Group,
         data: ElectrochemicalMapping,
@@ -349,7 +350,7 @@ class XYPECParser(MatchingParser):
 
         return cv_entry
 
-    def _parse_ecsa(  # noqa: PLR0912
+    def _parse_ecsa(
         self,
         sub: h5py.Group,
         cell: ThreeElectrodeCell,
@@ -456,11 +457,13 @@ class XYPECParser(MatchingParser):
             if upload_id and entry_id:
                 ref_val = f'../uploads/{upload_id}/archive/{entry_id}#/data'
 
-        step.measurement = ref_val
+        step.measurement_ref = ElectrochemicalMeasurementReference(
+            reference=ref_val,
+        )
 
         return step
 
-    def parse(  # noqa: PLR0912, PLR0915
+    def parse(
         self,
         mainfile: str,
         archive: 'EntryArchive',

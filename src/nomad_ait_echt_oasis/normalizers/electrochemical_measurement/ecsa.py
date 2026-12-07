@@ -119,12 +119,13 @@ def extract_capacitive_current(
     return float(np.max(i_arr) - np.min(i_arr)) / 2.0
 
 
-def add_capacitance_fits_to_figure(  # noqa: PLR0913
+def add_capacitance_fits_to_figure(
     run: Any,
     poly_anod: np.ndarray,
     poly_cath: np.ndarray,
     v_fit_min: float,
     v_fit_max: float,
+    *,
     surface_area: float | None = None,
 ) -> None:
     """
@@ -364,8 +365,9 @@ def generate_ecsa_plotly_figures(target: 'ECSAResult') -> list[PlotlyFigure]:
     return figures
 
 
-def normalize_ecsa_result(  # noqa: PLR0913
+def normalize_ecsa_result(
     result: 'ECSAResult',
+    *,
     cell: Any = None,
     surface_area_val: float | None = None,
     ref_potential_rhe: float | None = None,

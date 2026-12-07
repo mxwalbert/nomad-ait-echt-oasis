@@ -49,6 +49,7 @@ from nomad_ait_echt_oasis.schema_packages.general import (
     MappingMeasurement,
     MappingStep,
     MeasurementParameter,
+    MeasurementReference,
 )
 from nomad_ait_echt_oasis.schema_packages.infrastructure import (
     LIMSInstrument,
@@ -705,6 +706,21 @@ class ElectrochemicalMeasurementResult(MeasurementResult):
     )
 
 
+class ElectrochemicalMeasurementReference(MeasurementReference):
+    """
+    A section used for referencing an ElectrochemicalMeasurement.
+    """
+
+    reference = Quantity(
+        type=ElectrochemicalMeasurement,
+        description='A reference to an ElectrochemicalMeasurement entry.',
+        a_eln=ELNAnnotation(
+            component='ReferenceEditQuantity',
+            label='ElectrochemicalMeasurement reference',
+        ),
+    )
+
+
 # --- Voltammetry & Cyclic Voltammetry (CV) ---
 
 
@@ -1077,10 +1093,10 @@ class ElectrochemicalMappingStep(MappingStep):
         """,
     )
 
-    measurement = SubSection(
-        section_def=ElectrochemicalMeasurement,
+    measurement_ref = SubSection(
+        section_def=ElectrochemicalMeasurementReference,
         description="""
-        The electrochemical measurement performed at this mapping step.
+        Reference to the stand-alone electrochemical measurement entry.
         """,
     )
 
