@@ -30,10 +30,6 @@ from nomad.metainfo import (
 from nomad_material_processing.solution.general import (
     Solution,
 )
-from nomad_measurements.mapping.schema import (
-    MappingMeasurement,
-    MappingResult,
-)
 
 from nomad_ait_echt_oasis.normalizers.electrochemical_measurement.cell import (
     normalize_reference_electrode,
@@ -50,9 +46,9 @@ from nomad_ait_echt_oasis.normalizers.electrochemical_measurement.mapping import
     normalize_electrochemical_mapping,
 )
 from nomad_ait_echt_oasis.schema_packages.general import (
+    MappingMeasurement,
     MappingStep,
     MeasurementParameter,
-    MeasurementReference,
 )
 from nomad_ait_echt_oasis.schema_packages.infrastructure import (
     LIMSInstrument,
@@ -709,21 +705,6 @@ class ElectrochemicalMeasurementResult(MeasurementResult):
     )
 
 
-class ElectrochemicalMeasurementReference(MeasurementReference):
-    """
-    A section used for referencing an ElectrochemicalMeasurement.
-    """
-
-    reference = Quantity(
-        type=ElectrochemicalMeasurement,
-        description='A reference to an ElectrochemicalMeasurement entry.',
-        a_eln=ELNAnnotation(
-            component='ReferenceEditQuantity',
-            label='ElectrochemicalMeasurement reference',
-        ),
-    )
-
-
 # --- Voltammetry & Cyclic Voltammetry (CV) ---
 
 
@@ -1096,24 +1077,10 @@ class ElectrochemicalMappingStep(MappingStep):
         """,
     )
 
-    measurement_ref = SubSection(
-        section_def=ElectrochemicalMeasurementReference,
+    measurement = SubSection(
+        section_def=ElectrochemicalMeasurement,
         description="""
-        Reference to the stand-alone electrochemical measurement entry.
-        """,
-    )
-
-
-class ElectrochemicalMappingResult(MappingResult):
-    """
-    Synthesized electrochemical characterization result
-    at a single mapped spatial point.
-    """
-
-    m_def = Section(
-        description="""
-        Synthesized electrochemical characterization result 
-        at a single mapped spatial point.
+        The electrochemical measurement performed at this mapping step.
         """,
     )
 
@@ -1136,14 +1103,6 @@ class ElectrochemicalMapping(MappingMeasurement, EntryData):
         repeats=True,
         description="""
         Ordered list of measurement steps at mapped spatial coordinates.
-        """,
-    )
-
-    results = SubSection(
-        section_def=ElectrochemicalMappingResult,
-        repeats=True,
-        description="""
-        List of electrochemical results at mapped spatial positions.
         """,
     )
 

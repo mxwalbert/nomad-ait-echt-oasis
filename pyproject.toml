@@ -14,7 +14,7 @@ classifiers = [
 ]
 name = "nomad-ait-echt-oasis"
 description = "A NOMAD plugin containing schemas, parsers, etc. for material processing and analysis methods at the ECHT group of AIT."
-version = "0.4.19"
+version = "0.5.0"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
@@ -29,7 +29,6 @@ dependencies = [
     "python-magic-bin; sys_platform == 'win32'",
     "fastapi>=0.118.0",
     "nomad-material-processing @ git+https://github.com/FAIRmat-NFDI/nomad-material-processing.git",
-    "nomad-measurements @ git+https://github.com/FAIRmat-NFDI/nomad-measurements.git",
 ]
 
 [project.urls]
@@ -37,6 +36,11 @@ Repository = "https://github.com/mxwalbert/ait-echt-oasis"
 
 [project.optional-dependencies]
 dev = ["ruff", "pytest", "structlog", "pre-commit", "packaging"]
+nomad-schema-uml = ["pylint>=3.0", "click>=8.0"]
+uml = ["pylint>=3.0", "click>=8.0"]
+
+[project.scripts]
+nomad-schema-uml = "nomad_schema_uml.cli:main"
 
 [tool.ruff]
 # Exclude a variety of commonly ignored directories.

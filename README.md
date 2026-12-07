@@ -4,6 +4,61 @@ A NOMAD plugin containing schemas, parsers, etc. for material processing and ana
 
 This `nomad` plugin was generated with `Cookiecutter` along with `@nomad`'s [`cookiecutter-nomad-plugin`](https://github.com/FAIRmat-NFDI/cookiecutter-nomad-plugin) template.
 
+## Schema UML Visualization (`nomad-schema-uml`)
+
+The optional `nomad_schema_uml` package inspects NOMAD metainfo schemas at runtime via `m_def` and renders UML class dependency diagrams (`base_sections` inheritance, `SubSection` composition, and `Reference`/`QuantityReference` associations) using `pylint.pyreverse` printers and an interactive HTML Mermaid viewer.
+
+### Installation
+
+Install the optional `nomad-schema-uml` extra (alias: `uml`):
+
+```sh
+uv sync --extra nomad-schema-uml
+```
+
+Or with `pip`:
+
+```sh
+pip install -e ".[nomad-schema-uml]"
+```
+
+> **Note:** Graphviz (`dot` on `PATH`) is only required when rendering `svg`, `png`, or `pdf` outputs.
+
+### Usage examples
+
+You can run the CLI via `nomad-schema-uml` (or `python -m nomad_schema_uml`):
+
+```sh
+# Interactive HTML viewer (default) for a schema module, up to depth 2
+uv run nomad-schema-uml nomad_ait_echt_oasis.schema_packages.sputter_deposition.v0 -d 2 -o sputter.html
+
+# Single root class (module:Class) to SVG with left-to-right layout and compact attributes
+uv run nomad-schema-uml nomad_ait_echt_oasis.schema_packages.sputter_deposition.v0:SputterDeposition -f svg --layout LR --max-attrs 8 -o sputter.svg
+
+# Recursively scan a package and print a Mermaid diagram without quantities to stdout
+uv run nomad-schema-uml nomad_ait_echt_oasis.schema_packages -r -d 1 --no-quantities -f mmd --stdout
+```
+
+Targets can be specified as `package.module`, `package.module:ClassName`, or `package.module.ClassName`.
+
+### Key CLI options
+
+| Option | Description |
+|--------|-------------|
+| `-o, --output PATH` | Output file path (default: `schema_uml.<format>`). |
+| `-f, --format FMT` | Output format: `html` (interactive), `html-simple`, `svg`, `png`, `pdf`, `dot`, `gv`, `mmd`, `mermaid`, `puml`, `plantuml`. Inferred from `--output` suffix when omitted. |
+| `-d, --depth INT` | Maximum dependency traversal depth from root section(s). |
+| `-r, --recursive` | Recursively walk submodules when given a package target. |
+| `--layout DIR` | Diagram direction: `TB`, `LR`, `BT`, `RL` (default: `TB`; PlantUML supports `TB`/`LR`). |
+| `--no-inheritance` / `--no-sub-sections` / `--no-references` | Exclude specific relationship types. |
+| `--include-subclasses` / `--include-inherited` | Include known subclasses (`all_inheriting_sections`) or inherited members. |
+| `--no-external` / `--include-builtins` | Hide classes outside target module(s) or include built-in NOMAD base sections. |
+| `--exclude-package` / `--include-package` | Repeatable package prefix filters. |
+| `--no-quantities` / `--no-units` / `--no-types` / `--max-attrs INT` | Control quantity detail inside class boxes. |
+| `--no-color` / `--qualified-names` / `--stdout` | Disable module coloring, show full qualified names, or print text formats to stdout. |
+
+Run `uv run nomad-schema-uml --help` to see all options.
+
 ## Development
 
 We use [uv](https://astral.sh) to manage our development environment, dependencies, and tools. Ensure you have `uv` installed on your system before proceeding:

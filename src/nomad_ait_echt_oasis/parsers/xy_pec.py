@@ -12,7 +12,6 @@ from nomad.datamodel.metainfo.basesections import (
 )
 from nomad.parsing.parser import MatchingParser
 from nomad.units import ureg
-from nomad_measurements.mapping.schema import RectangularSampleAlignment
 
 from nomad_ait_echt_oasis.schema_packages.electrochemical_measurement import (
     CounterElectrode,
@@ -24,7 +23,6 @@ from nomad_ait_echt_oasis.schema_packages.electrochemical_measurement import (
     ECSAResult,
     ElectrochemicalMapping,
     ElectrochemicalMappingStep,
-    ElectrochemicalMeasurementReference,
     Electrolyte,
     ReferenceElectrode,
     ThreeElectrodeCell,
@@ -197,36 +195,6 @@ class XYPECParser(MatchingParser):
 
                 instruments.append(inst_ref)
         data.instruments = instruments
-
-    def _parse_alignment(
-        self,
-        sl_var: h5py.Group,
-        data: ElectrochemicalMapping,
-    ) -> None:
-        """Parse sample geometry."""
-        if 'sample_shape' not in sl_var:
-            return
-
-        sample_shape = _decode_scalar(sl_var['sample_shape'][()])
-
-        if sample_shape == 'rectangle':
-            sample_size_x = None
-            sample_size_y = None
-            if 'sample_size_x' in sl_var and sl_var['sample_size_x'].size > 0:
-                sx = _decode_scalar(sl_var['sample_size_x'][()])
-                if sx is not None:
-                    sample_size_x = float(sx)
-            if 'sample_size_y' in sl_var and sl_var['sample_size_y'].size > 0:
-                sy = _decode_scalar(sl_var['sample_size_y'][()])
-                if sy is not None:
-                    sample_size_y = float(sy)
-
-            if sample_size_x is not None and sample_size_y is not None:
-                data.sample_alignment = RectangularSampleAlignment(
-                    width=sample_size_x * ureg.millimeter,
-                    height=sample_size_y * ureg.millimeter,
-                )
-        # TODO implement other sample shapes
 
     def _parse_cell(
         self,
@@ -488,7 +456,7 @@ class XYPECParser(MatchingParser):
             if upload_id and entry_id:
                 ref_val = f'../uploads/{upload_id}/archive/{entry_id}#/data'
 
-        step.measurement_ref = ElectrochemicalMeasurementReference(reference=ref_val)
+        step.measurement = ref_val
 
         return step
 
@@ -530,8 +498,6 @@ class XYPECParser(MatchingParser):
                 logger.warning('No screening data group found in CAMELS entry.')
                 archive.data = data
                 return
-
-            self._parse_alignment(entry['data']['ScreeningLoop_variable_signal'], data)
 
             if child_archives is None:
                 logger.warning('No measurement data entries found.')
